@@ -1,29 +1,8 @@
-Table of contents
-* [Links](#Links)
-
-<span id="top" class="anchor"></span> <span id="line-1" class="anchor"></span><span id="line-2" class="anchor"></span><span id="line-3" class="anchor"></span><span id="line-4" class="anchor"></span><span id="line-5" class="anchor"></span>
-<table>
-<colgroup>
-<col width="100%" />
-</colgroup>
-<tbody>
-<tr class="odd">
-<td><p></p>
-<div class="table-of-contents">
-<p>Inhaltsverzeichnis</p>
-<ol>
-<li><a href="#Sigrok_Protocol_Decoder_GPIB">Sigrok Protocol Decoder GPIB</a>
-<ol>
-<li><a href="#Sigrok_Decoder_GPIB">Sigrok Decoder GPIB</a></li>
-<li><a href="#GPIB_attributes">GPIB attributes</a></li>
-<li><a href="#GPIB_State_Analysis">GPIB State Analysis</a></li>
-<li><a href="#Links">Links</a></li>
-</ol></li>
-</ol>
-</div></td>
-</tr>
-</tbody>
-</table>
+## Table of contents
+- [Sigrok Decoder GPIB](#sigrok-decoder-gpib)
+- [GPIB attributes](#gpib-attributes)
+- [GPIB State Analysis](#gpib-state-analysis)
+- [Links](#links)
 
 <span id="line-6" class="anchor"></span><span id="line-7" class="anchor"></span>
 
@@ -46,13 +25,38 @@ On the right is a **picture** (click on the picture will expand it) of the GPIB 
 ### Sigrok Decoder GPIB
 
 <span id="line-21" class="anchor"></span>
-I made a sample session file <a href="http://www.rudiswiki.de/wiki9/SigrokDecoderGPIB?action=AttachFile&amp;do=view&amp;target=hp1631ID.sr" class="attachment">hp1631ID.sr</a> with an **ID** poll of a HP logic analyzer HP1631D. Please see at <a href="http://www.rudiswiki.de/wiki9/GPIBtoUSB_Nano3#State_Analysis" class="http">State Analysis</a> for a GPIB decoding print. <span id="line-22" class="anchor"></span><span id="line-23" class="anchor"></span>
+I made a sample session file <a href="https://github.com/rudi48/sigrok-gpib/blob/master/hp1631ID.sr" class="attachment">hp1631ID.sr</a> with an **ID** poll of a HP logic analyzer HP1631D. 
+
+In order to better understand the sequence of the commands, I made a **State Analysis** with an **HP1652B** Logic Analyser, with **Inverse Assembler** for the **GPIB mnemonics**. In this example the command **ID** was send to the Logic Analyser and the answer was **HP1631D**.
+
+     MACHINE 1    -   STATE LISTING   2016-08-10                                  
+     Label   >  ADDR           ATN  Mnemonic  HEX EOI SRQ REN IFC  STAT                      
+     Base    >   Hex                    Instructions                Hex                      
+     
+      +0000                    ATN   *UNL*    3F          REN        1A            
+      +0001                    ATN   *UNT*    5F          REN        1A            
+      +0002                    ATN   LAG_04   24          REN        1A            
+      +0003                            I      49          REN        1B            
+      +0004                            D      44          REN        1B            
+      +0005                          <LF >    0A  EOI     REN        19            
+      +0006                    ATN   *UNL*    3F          REN        1A            
+      +0007                    ATN   *UNT*    5F          REN        1A            
+      +0008                    ATN   TAG_04   44          REN        1A            
+      +0009                            H      48          REN        9B            
+      +0010                            P      50          REN        9B            
+      +0011                            1      31          REN        9B            
+      +0012                            6      36          REN        9B            
+      +0013                            3      33          REN        9B            
+      +0014                            1      31          REN        9B            
+      +0015                            D      44  EOI     REN        99            
+      +0016                    ATN   *UNL*    3F          REN        1A            
+      +0017                    ATN   *UNT*    5F          REN        1A   
 
 When you load the decoder **GPIB** in **Pulseview** the **channel ATN** must be set to **pin 14**, in order to decode the **GPIB commands**. **Channel EOI** is alread set to **pin 8**. <span id="line-24" class="anchor"></span><span id="line-25" class="anchor"></span>
 
 It will easier the handling, to connect the **Logic Analyzer input bits** with the same **channel numbers** (0..15), as shown in the **protcol decoder**. <span id="line-26" class="anchor"></span><span id="line-27" class="anchor"></span>
 
-The **source code** is named <a href="http://www.rudiswiki.de/wiki9/SigrokDecoderGPIB?action=AttachFile&amp;do=view&amp;target=__init__.py" class="attachment">__init__.py</a> and <a href="http://www.rudiswiki.de/wiki9/SigrokDecoderGPIB?action=AttachFile&amp;do=view&amp;target=pd.py" class="attachment">pd.py</a> and can be **viewed** via mouse click, and **downloaded**. <span id="line-28" class="anchor"></span><span id="line-29" class="anchor"></span>
+The **source code** is named <a href="https://github.com/rudi48/sigrok-gpib/blob/master/__init__.py" class="attachment">__init__.py</a> and <a href="https://github.com/rudi48/sigrok-gpib/blob/master/pd.py" class="attachment">pd.py</a> and can be **viewed** via mouse click, and **downloaded**. <span id="line-28" class="anchor"></span><span id="line-29" class="anchor"></span>
 
 The 2 files must be copied in, either: <span id="line-30" class="anchor"></span><span id="line-31" class="anchor"></span><span id="line-32" class="anchor"></span><span id="line-33" class="anchor"></span><span id="line-34" class="anchor"></span><span id="line-35" class="anchor"></span><span id="line-36" class="anchor"></span>
 
@@ -126,58 +130,22 @@ Below is a decoder **sample print** of the before mentioned **ID** poll. It is m
 <span id="line-98" class="anchor"></span><span id="line-99" class="anchor"></span>
 The first picture shows in detail the **GPIB handshake**. <span id="line-100" class="anchor"></span>
 
-<table>
-<colgroup>
-<col width="100%" />
-</colgroup>
-<tbody>
-<tr class="odd">
-<td><p><a href="http://www.rudiswiki.de/wiki9/SigrokDecoderGPIB?action=AttachFile&amp;do=view&amp;target=sigrok_decoder_gpib_handshake-940.png" class="attachment" title="{{attachment:sigrok_decoder_gpib_handshake-940.png||width=&quot;940&quot;}}"><img src="SigrokDecoderGPIB%20-%20rudiswiki9-Dateien/SigrokDecoderGPIB.png" title="attachment:sigrok_decoder_gpib_handshake-940.png" alt="attachment:sigrok_decoder_gpib_handshake-940.png" class="attachment" width="940" /></a></p></td>
-</tr>
-</tbody>
-</table>
+![sigrok decoder gpib handshake](https://github.com/rudi48/sigrok-gpib/blob/master/sigrok_decoder_gpib_handshake-940.png)
 
 <span id="line-101" class="anchor"></span><span id="line-102" class="anchor"></span>
 The second picture shows in detail the **last 4 bytes**, notice the **EOI signal** at the last data byte. <span id="line-103" class="anchor"></span>
 
-<table>
-<colgroup>
-<col width="100%" />
-</colgroup>
-<tbody>
-<tr class="odd">
-<td><p><a href="http://www.rudiswiki.de/wiki9/SigrokDecoderGPIB?action=AttachFile&amp;do=view&amp;target=sigrok_decoder_gpib_end-940.png" class="attachment" title="{{attachment:sigrok_decoder_gpib_end-940.png||width=&quot;940&quot;}}"><img src="SigrokDecoderGPIB%20-%20rudiswiki9-Dateien/SigrokDecoderGPIB_002.png" title="attachment:sigrok_decoder_gpib_end-940.png" alt="attachment:sigrok_decoder_gpib_end-940.png" class="attachment" width="940" /></a></p></td>
-</tr>
-</tbody>
-</table>
+![](https://github.com/rudi48/sigrok-gpib/blob/master/sigrok_decoder_gpib_end-940.png)
 
 <span id="line-104" class="anchor"></span><span id="line-105" class="anchor"></span>
 The third picture shows the whole GPIB session: command **ID**, answer **HP1631D**. <span id="line-106" class="anchor"></span>
 
-<table>
-<colgroup>
-<col width="100%" />
-</colgroup>
-<tbody>
-<tr class="odd">
-<td><p><a href="http://www.rudiswiki.de/wiki9/SigrokDecoderGPIB?action=AttachFile&amp;do=view&amp;target=sigrok_decoder_GPIB_1088.png" class="attachment" title="{{attachment:sigrok_decoder_GPIB_1088.png||width=&quot;940&quot;}}"><img src="SigrokDecoderGPIB%20-%20rudiswiki9-Dateien/SigrokDecoderGPIB_004.png" title="attachment:sigrok_decoder_GPIB_1088.png" alt="attachment:sigrok_decoder_GPIB_1088.png" class="attachment" width="940" /></a></p></td>
-</tr>
-</tbody>
-</table>
+![sigrok decoder GPIB](https://github.com/rudi48/sigrok-gpib/blob/master/sigrok_decoder_GPIB_1088.png)
 
 <span id="line-107" class="anchor"></span><span id="line-108" class="anchor"></span>
 The GPIB rows contain the following data: <span id="line-109" class="anchor"></span>
 
-<table>
-<colgroup>
-<col width="100%" />
-</colgroup>
-<tbody>
-<tr class="odd">
-<td><p><a href="http://www.rudiswiki.de/wiki9/SigrokDecoderGPIB?action=AttachFile&amp;do=view&amp;target=sigrok_decoder_GPIB_attributes-349.png" class="attachment" title="{{attachment:sigrok_decoder_GPIB_attributes-349.png||width=&quot;349&quot;}}"><img src="SigrokDecoderGPIB%20-%20rudiswiki9-Dateien/SigrokDecoderGPIB_003.png" title="attachment:sigrok_decoder_GPIB_attributes-349.png" alt="attachment:sigrok_decoder_GPIB_attributes-349.png" class="attachment" width="349" /></a></p></td>
-</tr>
-</tbody>
-</table>
+<img align="right" src="https://raw.githubusercontent.com/rudi48/sigrok-gpib/master/sigrok_decoder_GPIB_attributes-349.png">
 
 -   gpib:Bytes: the data bytes in **hexadecimal** format <span id="line-111" class="anchor"></span>
 
@@ -270,9 +238,9 @@ The **logic** of the GPIB session is: <span id="line-167" class="anchor"></span>
 
 4.  <a href="http://terminal28.blogspot.de/2016/07/getting-started-with-logic-analyzers.html" class="http">Pulseview with UART decoder and SPI and stacking nRF24L01</a> <span id="line-180" class="anchor"></span>
 
-5.  <a href="http://sigrok6.rssing.com/browser.php?indx=9800496&amp;item=16" class="http">Sigrok Saleae Logic16 support</a> <span id="line-181" class="anchor"></span>
+5.  <a href="http://www.sigrok.org/wiki/Saleae_Logic16" class="http">Sigrok Saleae Logic16 support</a> <span id="line-181" class="anchor"></span>
 
-6.  <a href="http://sigrok6.rssing.com/chan-9800496/all_p1.html" class="http">Sigrok RSS feed, news</a> <span id="line-182" class="anchor"></span><span id="line-183" class="anchor"></span><span id="line-184" class="anchor"></span>
+6.  <a href="http://www.sigrok.org/blog/" class="http">Sigrok Blog, news</a> <span id="line-182" class="anchor"></span><span id="line-183" class="anchor"></span><span id="line-184" class="anchor"></span>
 
 
 
