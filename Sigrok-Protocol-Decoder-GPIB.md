@@ -4,7 +4,6 @@
 - [GPIB State Analysis](#gpib-state-analysis)
 - [Links](#links)
 
-<span id="line-6" class="anchor"></span><span id="line-7" class="anchor"></span>
 
 Sigrok Protocol Decoder GPIB
 ----------------------------
